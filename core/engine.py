@@ -530,11 +530,11 @@ class DartGameEngine:
         if not player:
             return "No current player."
 
-        # Validate dart scores
-        darts = dart_scores[:DARTS_PER_TURN] if dart_scores else [0, 0, 0]
-        valid, error = validate_dart_throw(darts)
+        # Validate the original visit before copying or changing game state.
+        valid, error = validate_dart_throw(dart_scores)
         if not valid:
             return f"Invalid throw: {error}"
+        darts = list(dart_scores) if dart_scores else [0, 0, 0]
 
         # Save snapshot for undo (capped at MAX_UNDO_STACK via deque)
         snapshot = self.state.to_snapshot()

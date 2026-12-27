@@ -39,7 +39,7 @@ def parse_dart_value(dart: int) -> Tuple[int, int]:
 
 def is_valid_dart_score(dart: int) -> bool:
     """Check if a dart score is valid."""
-    return dart in VALID_DART_SCORES
+    return isinstance(dart, int) and not isinstance(dart, bool) and dart in VALID_DART_SCORES
 
 
 def validate_dart_throw(darts: List[int]) -> Tuple[bool, Optional[str]]:
@@ -49,6 +49,8 @@ def validate_dart_throw(darts: List[int]) -> Tuple[bool, Optional[str]]:
     Returns:
         (is_valid, error_message)
     """
+    if not isinstance(darts, (list, tuple)):
+        return (False, "Darts must be a list or tuple of integer scores")
     if len(darts) > 3:
         return (False, f"Too many darts: {len(darts)} (max 3)")
 
